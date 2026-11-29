@@ -1,18 +1,13 @@
-#include <Arduino.h>
+/**
+ * @file    main.cpp
+ * @brief   Entry point of the HomeStation door node firmware.
+ * @author  Lucas Pichon
+ * @date    2026-11-28
+ */
 
-// put function declarations here:
-int myFunction(int, int);
+#include "app/node.hpp"
 
-void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
-}
+DoorNode doorNode;
 
-void loop() {
-  // put your main code here, to run repeatedly:
-}
-
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
-}
+void setup() { doorNode.setup(); }
+void loop()  { doorNode.loop();  }
