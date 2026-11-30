@@ -55,5 +55,15 @@ void DoorNode::loop()
         }
     }
 
+    #if DEBUG_ENABLE
+    static unsigned long last_time_log = 0;
+    constexpr unsigned long LOG_INTERVAL_MS = 1000;
+    if (millis() - last_time_log >= LOG_INTERVAL_MS)
+    {
+        DEBUG_PRINT("Door sensor state (" + String(millis()) + "): " + String(doorSensor.isClosed() ? "Closed" : "Open"));
+        last_time_log = millis();
+    }
+    #endif
+
     delay(10);
 }

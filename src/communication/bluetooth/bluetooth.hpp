@@ -19,7 +19,7 @@
 namespace bluetooth_cst
 {
     constexpr const char* DOOR_SERVICE_UUID = "12345678-1234-1234-1234-123456789005"; // UUID of the door service
-    constexpr uint16_t ADV_INTERVAL_MS = 800;                                         // Advertising interval in milliseconds
+    constexpr uint16_t ADV_INTERVAL_MS = 200;                                         // Advertising interval in milliseconds
 }
 
 
