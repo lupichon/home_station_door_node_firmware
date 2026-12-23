@@ -11,7 +11,7 @@
 
 // Can be overridden from platformio.ini with -DDEBUG_ENABLE=1
 #ifndef DEBUG_ENABLE
-#define DEBUG_ENABLE 1
+#define DEBUG_ENABLE 0
 #endif
 
 #if DEBUG_ENABLE

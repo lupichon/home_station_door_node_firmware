@@ -23,6 +23,9 @@
 // ==================== Platform ====================
 #include "platform/sleep.hpp"
 
+// ==================== UI ====================
+#include "ui/led/led.hpp"
+
 // ==================== Debug ====================
 #include "utils/debug.hpp"
 
@@ -69,4 +72,9 @@ class DoorNode
 
         // ---- Platform ----
         Sleep sleep;
+
+        // ---- UI ----
+        LED onboardLed;
+        unsigned long lastLedToggleMs = 0;
+        static constexpr unsigned long LED_BLINK_INTERVAL_MS = 500;
 };

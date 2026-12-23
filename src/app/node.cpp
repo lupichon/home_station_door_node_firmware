@@ -14,7 +14,8 @@ using namespace door_node_cst;
 // ============================================================
 
 DoorNode::DoorNode()
-    : doorSensor(REED_SWITCH_PIN)
+        : doorSensor(REED_SWITCH_PIN),
+          onboardLed(ONBOARD_LED_PIN, 0)
 {
 }
 
@@ -27,6 +28,7 @@ void DoorNode::setup()
     sleep.releaseHold(REED_SWITCH_PIN);
     DEBUG_BEGIN(115200);
     doorSensor.begin();
+    onboardLed.begin();
     bluetooth.begin();
 }
 
@@ -36,6 +38,8 @@ void DoorNode::loop()
 
     if(doorSensor.isClosed())
     {
+        onboardLed.off();
+
         if (bluetooth.isAdvertising())
         {
             DEBUG_PRINT("The door is closed, stopping Bluetooth advertising");
@@ -48,6 +52,13 @@ void DoorNode::loop()
     }
     else
     {
+        const unsigned long now = millis();
+        if (now - lastLedToggleMs >= LED_BLINK_INTERVAL_MS)
+        {
+            onboardLed.toggle();
+            lastLedToggleMs = now;
+        }
+
         if (!bluetooth.isAdvertising())
         {
             DEBUG_PRINT("The door is open, starting Bluetooth advertising");
